@@ -1,0 +1,31 @@
+name: StaffAttendance CI
+
+on:
+  push:
+    branches:
+      - master
+      - ui-redesign
+
+  pull_request:
+    branches:
+      - master
+      - ui-redesign
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build Docker image
+        run: docker build -t staff-attendance .
